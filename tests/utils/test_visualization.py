@@ -11,9 +11,9 @@ def test_clock_plot_manual(tmp_path):
     clock_len = 1000
     num_clients = 10
     timestamps = np.arange(clock_len * 1.0)
-    client_ids = np.repeat(np.arange(num_clients), np.ceil(clock_len / num_clients))[
-        :clock_len
-    ]
+    client_ids = np.repeat(
+        np.arange(num_clients), int(np.ceil(clock_len / num_clients))
+    )[:clock_len]
 
     output_file = tmp_path / "clock_plot_manual.png"
 
